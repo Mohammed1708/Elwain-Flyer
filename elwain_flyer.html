@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elwain GmbH – Flyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --em: #0C5C4A; --em2: #09473A; --em3: #063B2F;
+    --teal: #0A8C72; --sky: #29B4E8;
+    --mint: #E6F5F1; --mint2: #C8E8DF;
+    --white: #FFFFFF; --text: #0A2A20; --muted: #3D6B5E;
+  }
+  body { font-family:'DM Sans',sans-serif; background:#072218; display:flex; flex-direction:column; align-items:center; gap:40px; padding:40px 20px; min-height:100vh; }
+  .lbl { color:rgba(255,255,255,0.3); font-size:10px; font-weight:500; letter-spacing:.15em; text-transform:uppercase; text-align:center; margin-bottom:4px; }
+  .page { width:560px; min-height:792px; position:relative; overflow:hidden; box-shadow:0 28px 72px rgba(0,0,0,0.6); display:flex; flex-direction:column; }
+
+  /* LOGO */
+  .logo-row { display:flex; align-items:center; gap:11px; margin-bottom:26px; }
+  .logo-wordmark { font-family:'DM Sans',sans-serif; font-size:25px; font-weight:600; letter-spacing:-.01em; }
+  .logo-gmbh { font-size:12px; font-weight:300; opacity:.55; margin-left:1px; }
+
+  /* SIDE A */
+  .side-a { background:var(--em); }
+  .side-a .hd { padding:40px 44px 30px; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .side-a .logo-wordmark { color:var(--white); }
+  .side-a .tagline { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700; color:var(--white); line-height:1.18; margin-bottom:8px; }
+  .side-a .tagline em { font-style:italic; color:#7ADECB; }
+  .divider { width:40px; height:2px; background:var(--sky); margin:16px 0; }
+  .side-a .sub { font-size:13px; color:rgba(255,255,255,.56); line-height:1.65; max-width:390px; }
+  .side-a .bd { padding:30px 44px; flex:1; display:flex; flex-direction:column; gap:26px; }
+
+  .stitle { font-size:10px; font-weight:600; color:var(--sky); letter-spacing:.22em; text-transform:uppercase; margin-bottom:12px; }
+
+  .feat-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+  .feat-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:15px 13px; }
+  .feat-card .ico { font-size:19px; margin-bottom:6px; display:block; }
+  .feat-card .ft { font-size:13px; font-weight:600; color:var(--white); margin-bottom:3px; }
+  .feat-card .fd { font-size:11px; color:rgba(255,255,255,.45); line-height:1.55; }
+
+  .steps { display:flex; flex-direction:column; gap:11px; }
+  .si { display:flex; align-items:flex-start; gap:12px; }
+  .sn { width:27px; height:27px; border-radius:50%; border:1.5px solid var(--sky); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--sky); flex-shrink:0; margin-top:1px; }
+  .st strong { display:block; font-size:13px; font-weight:600; color:var(--white); margin-bottom:2px; }
+  .st span { font-size:11px; color:rgba(255,255,255,.48); line-height:1.5; }
+
+  .hbar { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.11); border-left:3px solid var(--sky); border-radius:0 10px 10px 0; padding:16px 18px; display:flex; gap:16px; align-items:center; }
+  .bignum { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:700; color:#7ADECB; line-height:1; flex-shrink:0; }
+  .bigtext { font-size:12px; color:rgba(255,255,255,.58); line-height:1.55; }
+
+  .side-a .ft-bar { padding:20px 44px; border-top:1px solid rgba(255,255,255,.1); background:rgba(0,0,0,.15); display:flex; justify-content:space-between; align-items:center; }
+  .cl { font-size:11px; color:rgba(255,255,255,.42); }
+  .cl strong { color:#7ADECB; display:block; font-size:12px; margin-bottom:2px; }
+  .cta { background:var(--sky); color:var(--em3); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:10px 20px; border-radius:6px; text-decoration:none; }
+
+  /* SIDE B */
+  .side-b { background:var(--white); }
+  .side-b .hd { background:var(--em); padding:40px 44px 30px; }
+  .side-b .logo-wordmark { color:var(--white); }
+  .side-b .tagline { font-family:'Cormorant Garamond',serif; font-size:29px; font-weight:700; color:var(--white); line-height:1.2; margin-bottom:8px; }
+  .side-b .tagline em { font-style:italic; color:#7ADECB; }
+  .side-b .sub { font-size:13px; color:rgba(255,255,255,.52); line-height:1.65; max-width:390px; }
+  .side-b .bd { padding:28px 44px; flex:1; display:flex; flex-direction:column; gap:24px; }
+
+  .stitle-d { font-size:10px; font-weight:600; color:var(--em); letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px; opacity:.6; }
+
+  .sec-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; }
+  .sp { background:var(--mint); border:1px solid var(--mint2); border-radius:9px; padding:11px 7px; text-align:center; }
+  .sp .si2 { font-size:17px; display:block; margin-bottom:4px; }
+  .sp .sn2 { font-size:10px; font-weight:600; color:var(--em); line-height:1.3; }
+
+  .usp-list { display:flex; flex-direction:column; gap:9px; }
+  .usp { display:flex; align-items:flex-start; gap:11px; padding:12px 14px; background:var(--mint); border-radius:9px; border:1px solid var(--mint2); }
+  .udot { width:7px; height:7px; border-radius:50%; background:var(--teal); flex-shrink:0; margin-top:5px; }
+  .usp strong { font-size:13px; font-weight:600; color:var(--em); display:block; margin-bottom:2px; }
+  .usp span { font-size:11px; color:var(--muted); line-height:1.55; }
+
+  .proc-strip { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+  .ps { text-align:center; flex:1; }
+  .pc { width:36px; height:36px; border-radius:50%; background:var(--em); color:#fff; font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 6px; }
+  .pn { font-size:9.5px; font-weight:600; color:var(--em); text-transform:uppercase; letter-spacing:.04em; line-height:1.3; }
+  .pa { color:var(--teal); font-size:14px; flex-shrink:0; margin-top:-14px; }
+
+  .side-b .ft-bar { background:var(--em); padding:20px 44px; display:flex; justify-content:space-between; align-items:center; }
+  .lb-row { display:flex; gap:6px; }
+  .lb { padding:5px 12px; border-radius:4px; font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+  .lb.en { background:rgba(255,255,255,.12); color:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.2); }
+  .lb.de { background:rgba(41,180,232,.15); color:var(--sky); border:1px solid rgba(41,180,232,.3); }
+</style>
+</head>
+<body>
+
+<div class="lbl">Side A – Candidates</div>
+<div class="page side-a">
+  <div class="hd">
+    <div class="logo-row">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <path d="M22 2C18.2 2 15 5.2 15 9C15 12.8 18.2 16 22 16C25.8 16 29 12.8 29 9C29 5.2 25.8 2 22 2Z" fill="rgba(255,255,255,0.22)"/>
+        <path d="M32 5.5C29.2 3.5 26 4.2 24.2 7C22.4 9.8 23.2 13 26 14.8C28.8 16.6 32 15.8 33.8 13C35.6 10.2 34.8 7.5 32 5.5Z" fill="rgba(255,255,255,0.32)"/>
+        <path d="M37 15.5C34.2 13.5 31 14.2 29.2 17C27.4 19.8 28.2 23 31 24.8C33.8 26.6 37 25.8 38.8 23C40.6 20.2 39.8 17.5 37 15.5Z" fill="#29B4E8"/>
+        <path d="M32 27C29.2 25 26 25.7 24.2 28.5C22.4 31.3 23.2 34.5 26 36.3C28.8 38.1 32 37.3 33.8 34.5C35.6 31.7 34.8 29 32 27Z" fill="rgba(255,255,255,0.28)"/>
+        <path d="M22 28C18.2 28 15 31.2 15 35C15 38.8 18.2 42 22 42C25.8 42 29 38.8 29 35C29 31.2 25.8 28 22 28Z" fill="rgba(255,255,255,0.18)"/>
+        <path d="M12 27C9.2 29 8.5 32.2 10.5 35C12.5 37.8 15.7 38.5 18.5 36.5C21.3 34.5 22 31.3 20 28.5C18 25.7 14.8 25 12 27Z" fill="rgba(255,255,255,0.26)"/>
+        <path d="M7 15.5C4.2 17.5 3.5 20.7 5.5 23.5C7.5 26.3 10.7 27 13.5 25C16.3 23 17 19.8 15 17C13 14.2 9.8 13.5 7 15.5Z" fill="rgba(255,255,255,0.2)"/>
+        <path d="M12 5.5C9.2 7.5 8.5 10.7 10.5 13.5C12.5 16.3 15.7 17 18.5 15C21.3 13 22 9.8 20 7C18 4.2 14.8 3.5 12 5.5Z" fill="rgba(255,255,255,0.28)"/>
+      </svg>
+      <div><span class="logo-wordmark">elwain<span class="logo-gmbh"> GmbH</span></span></div>
+    </div>
+    <div class="tagline">Your <em>career</em> in Europe<br>starts here.</div>
+    <div class="divider"></div>
+    <div class="sub">We connect skilled professionals from around the world with long-term employment opportunities across Europe — ethically, transparently, and with full support from day one.</div>
+  </div>
+
+  <div class="bd">
+    <div>
+      <div class="stitle">Why choose Elwain GmbH</div>
+      <div class="feat-grid">
+        <div class="feat-card"><span class="ico">🤝</span><div class="ft">Ethical Placement</div><div class="fd">Full contract transparency. No hidden fees. Your rights protected.</div></div>
+        <div class="feat-card"><span class="ico">🌍</span><div class="ft">Multi-Country Access</div><div class="fd">Opportunities in Germany, Austria, and beyond — across sectors.</div></div>
+        <div class="feat-card"><span class="ico">📚</span><div class="ft">Language Preparation</div><div class="fd">Structured training to help you succeed in your new workplace.</div></div>
+        <div class="feat-card"><span class="ico">🏠</span><div class="ft">Post-Arrival Support</div><div class="fd">Housing guidance, integration, and wellbeing check-ins.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="stitle">Your Journey</div>
+      <div class="steps">
+        <div class="si"><div class="sn">1</div><div class="st"><strong>Application & Skills Assessment</strong><span>We evaluate your profile and match you to the right role and country.</span></div></div>
+        <div class="si"><div class="sn">2</div><div class="st"><strong>Training & Language Preparation</strong><span>Role-specific and language training before departure.</span></div></div>
+        <div class="si"><div class="sn">3</div><div class="st"><strong>Placement & Arrival Support</strong><span>Contract secured, visa supported, someone there when you land.</span></div></div>
+        <div class="si"><div class="sn">4</div><div class="st"><strong>Long-Term Integration</strong><span>Ongoing wellbeing check-ins and career continuity in your host country.</span></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ft-bar">
+    <div class="cl"><strong>hello@elwain.eu</strong>www.elwain.eu</div>
+    <a class="cta" href="#">Apply Now →</a>
+  </div>
+</div>
+
+
+<div class="lbl">Side B – Employers / Clients</div>
+<div class="page side-b">
+  <div class="hd">
+    <div class="logo-row">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <path d="M22 2C18.2 2 15 5.2 15 9C15 12.8 18.2 16 22 16C25.8 16 29 12.8 29 9C29 5.2 25.8 2 22 2Z" fill="rgba(255,255,255,0.22)"/>
+        <path d="M32 5.5C29.2 3.5 26 4.2 24.2 7C22.4 9.8 23.2 13 26 14.8C28.8 16.6 32 15.8 33.8 13C35.6 10.2 34.8 7.5 32 5.5Z" fill="rgba(255,255,255,0.32)"/>
+        <path d="M37 15.5C34.2 13.5 31 14.2 29.2 17C27.4 19.8 28.2 23 31 24.8C33.8 26.6 37 25.8 38.8 23C40.6 20.2 39.8 17.5 37 15.5Z" fill="#29B4E8"/>
+        <path d="M32 27C29.2 25 26 25.7 24.2 28.5C22.4 31.3 23.2 34.5 26 36.3C28.8 38.1 32 37.3 33.8 34.5C35.6 31.7 34.8 29 32 27Z" fill="rgba(255,255,255,0.28)"/>
+        <path d="M22 28C18.2 28 15 31.2 15 35C15 38.8 18.2 42 22 42C25.8 42 29 38.8 29 35C29 31.2 25.8 28 22 28Z" fill="rgba(255,255,255,0.18)"/>
+        <path d="M12 27C9.2 29 8.5 32.2 10.5 35C12.5 37.8 15.7 38.5 18.5 36.5C21.3 34.5 22 31.3 20 28.5C18 25.7 14.8 25 12 27Z" fill="rgba(255,255,255,0.26)"/>
+        <path d="M7 15.5C4.2 17.5 3.5 20.7 5.5 23.5C7.5 26.3 10.7 27 13.5 25C16.3 23 17 19.8 15 17C13 14.2 9.8 13.5 7 15.5Z" fill="rgba(255,255,255,0.2)"/>
+        <path d="M12 5.5C9.2 7.5 8.5 10.7 10.5 13.5C12.5 16.3 15.7 17 18.5 15C21.3 13 22 9.8 20 7C18 4.2 14.8 3.5 12 5.5Z" fill="rgba(255,255,255,0.28)"/>
+      </svg>
+      <div><span class="logo-wordmark">elwain<span class="logo-gmbh"> GmbH</span></span></div>
+    </div>
+    <div class="tagline">The <em>talent</em> your organisation<br>needs — delivered end-to-end.</div>
+    <div class="divider"></div>
+    <div class="sub">Elwain GmbH provides European employers with qualified, trained, and placement-ready candidates across multiple sectors. One partner. Full service.</div>
+  </div>
+
+  <div class="bd">
+    <div>
+      <div class="stitle-d">Sectors We Serve</div>
+      <div class="sec-grid">
+        <div class="sp"><span class="si2">🏥</span><div class="sn2">Healthcare &amp; Senior Care</div></div>
+        <div class="sp"><span class="si2">🏗️</span><div class="sn2">Engineering &amp; Construction</div></div>
+        <div class="sp"><span class="si2">🌾</span><div class="sn2">Agriculture &amp; Seasonal</div></div>
+        <div class="sp"><span class="si2">✈️</span><div class="sn2">Aviation &amp; Hospitality</div></div>
+        <div class="sp"><span class="si2">💻</span><div class="sn2">Information Technology</div></div>
+        <div class="sp"><span class="si2">🚛</span><div class="sn2">Logistics &amp; Transport</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="stitle-d">Why Partner With Us</div>
+      <div class="usp-list">
+        <div class="usp"><div class="udot"></div><div><strong>One-Hand Solution</strong><span>Sourcing, training, placement, and post-arrival integration — fully managed.</span></div></div>
+        <div class="usp"><div class="udot"></div><div><strong>Global Sourcing, Not Single-Country Dependent</strong><span>Multi-region recruitment ensures supply continuity and candidate diversity.</span></div></div>
+        <div class="usp"><div class="udot"></div><div><strong>Candidates Ready to Work</strong><span>Language-prepared, role-trained, fully committed from day one.</span></div></div>
+        <div class="usp"><div class="udot"></div><div><strong>University &amp; Training Centre Network</strong><span>Accredited institution partnerships guarantee qualification standards.</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="stitle-d">Our Process</div>
+      <div class="proc-strip">
+        <div class="ps"><div class="pc">1</div><div class="pn">Needs Assessment</div></div>
+        <div class="pa">›</div>
+        <div class="ps"><div class="pc">2</div><div class="pn">Candidate Sourcing</div></div>
+        <div class="pa">›</div>
+        <div class="ps"><div class="pc">3</div><div class="pn">Training &amp; Prep</div></div>
+        <div class="pa">›</div>
+        <div class="ps"><div class="pc">4</div><div class="pn">Placement</div></div>
+        <div class="pa">›</div>
+        <div class="ps"><div class="pc">5</div><div class="pn">Follow-Through</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft-bar">
+    <div class="cl"><strong style="color:#7ADECB;display:block;font-size:12px;margin-bottom:2px;">partnerships@elwain.eu</strong><span style="color:rgba(255,255,255,.4);font-size:11px;">www.elwain.eu</span></div>
+    <div class="lb-row"><div class="lb en">EN</div><div class="lb de">DE</div></div>
+  </div>
+</div>
+
+</body>
+</html>
